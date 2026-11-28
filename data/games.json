@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "games": [
   {
    "id": "unbound",
@@ -2958,11 +2958,40 @@
    "rating": null,
    "started": "2026-11-27",
    "ended": "",
-   "team": [],
+   "team": [
+    "Petilil",
+    "Wartortle",
+    "Wattrel"
+   ],
    "notes": "",
-   "progress": null,
+   "progress": {
+    "unit": "Badges",
+    "cur": 1,
+    "total": 16,
+    "where": "Cerulean City"
+   },
    "next": false,
-   "log": []
+   "log": [
+    {
+     "d": "2026-11-28",
+     "t": "Searching for an Abra with at least semidecent IVs",
+     "p": "1/16 badges · Cerulean City",
+     "ts": "2026-11-28T14:19:40.936Z",
+     "team": [
+      "Petilil",
+      "Wartortle",
+      "Wattrel"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 1,
+      "total": 16,
+      "where": "Cerulean City"
+     },
+     "rating": null,
+     "status": "Playing"
+    }
+   ]
   }
  ]
 }
