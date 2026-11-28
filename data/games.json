@@ -2959,17 +2959,18 @@
    "started": "2026-11-27",
    "ended": "",
    "team": [
-    "Petilil",
+    "Lilligant",
     "Wartortle",
-    "Wattrel",
-    "Kadabra"
+    "Kilowattrel",
+    "Alakazam",
+    "Litwick"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 3,
+    "cur": 4,
     "total": 16,
-    "where": "Vermillion City"
+    "where": "Celadon City"
    },
    "next": false,
    "log": [
@@ -3008,6 +3009,27 @@
       "cur": 3,
       "total": 16,
       "where": "Vermillion City"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Burned Erica to the ground with my new bestie Litwick. Game Corner cleared. Pokemon Tower cleared. Next up I guess I'll do Silph?",
+     "p": "4/16 badges · Celadon City",
+     "ts": "2026-11-28T22:02:36.194Z",
+     "team": [
+      "Lilligant",
+      "Wartortle",
+      "Kilowattrel",
+      "Alakazam",
+      "Litwick"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 4,
+      "total": 16,
+      "where": "Celadon City"
      },
      "rating": null,
      "status": "Playing"
