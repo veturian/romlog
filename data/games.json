@@ -2961,14 +2961,15 @@
    "team": [
     "Petilil",
     "Wartortle",
-    "Wattrel"
+    "Wattrel",
+    "Kadabra"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 1,
+    "cur": 3,
     "total": 16,
-    "where": "Cerulean City"
+    "where": "Vermillion City"
    },
    "next": false,
    "log": [
@@ -2987,6 +2988,26 @@
       "cur": 1,
       "total": 16,
       "where": "Cerulean City"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-11-28",
+     "t": "",
+     "p": "3/16 badges · Vermillion City",
+     "ts": "2026-11-28T16:46:12.680Z",
+     "team": [
+      "Petilil",
+      "Wartortle",
+      "Wattrel",
+      "Kadabra"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 3,
+      "total": 16,
+      "where": "Vermillion City"
      },
      "rating": null,
      "status": "Playing"
