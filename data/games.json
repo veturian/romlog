@@ -2969,9 +2969,9 @@
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 6,
+    "cur": 8,
     "total": 32,
-    "where": "Fuschia City"
+    "where": "Viridian City"
    },
    "next": false,
    "log": [
@@ -3074,6 +3074,28 @@
       "cur": 6,
       "total": 32,
       "where": "Fuschia City"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Beat Giovanni and completed the Sevii Quest. Off to the League I suppose",
+     "p": "8/32 badges · Viridian City",
+     "ts": "2026-11-29T21:20:57.867Z",
+     "team": [
+      "Lilligant",
+      "Blastoise",
+      "Kilowattrel",
+      "Alakazam",
+      "Chandelure",
+      "Nidoking"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 8,
+      "total": 32,
+      "where": "Viridian City"
      },
      "rating": null,
      "status": "Playing"
