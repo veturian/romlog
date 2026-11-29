@@ -2960,7 +2960,7 @@
    "ended": "",
    "team": [
     "Lilligant",
-    "Wartortle",
+    "Blastoise",
     "Kilowattrel",
     "Alakazam",
     "Litwick"
@@ -2968,9 +2968,9 @@
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 4,
+    "cur": 6,
     "total": 16,
-    "where": "Celadon City"
+    "where": "Saffron City"
    },
    "next": false,
    "log": [
@@ -3030,6 +3030,27 @@
       "cur": 4,
       "total": 16,
       "where": "Celadon City"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Gotta do Silph next but once against I can't decide who my 6th member should be...sigh",
+     "p": "6/16 badges · Saffron City",
+     "ts": "2026-11-29T00:12:06.676Z",
+     "team": [
+      "Lilligant",
+      "Blastoise",
+      "Kilowattrel",
+      "Alakazam",
+      "Litwick"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 6,
+      "total": 16,
+      "where": "Saffron City"
      },
      "rating": null,
      "status": "Playing"
