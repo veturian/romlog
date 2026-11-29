@@ -2920,7 +2920,7 @@
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 2,
+    "cur": 3,
     "total": 16,
     "where": "Goldenrod"
    },
@@ -2941,6 +2941,27 @@
      "prog": {
       "unit": "Badges",
       "cur": 2,
+      "total": 16,
+      "where": "Goldenrod"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-11-29",
+     "t": "",
+     "p": "3/16 badges · Goldenrod",
+     "ts": "2026-11-29T23:39:26.869Z",
+     "team": [
+      "Quilava",
+      "Pidgeotto",
+      "Poliwag",
+      "Bayleef",
+      "Smoochum"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 3,
       "total": 16,
       "where": "Goldenrod"
      },
