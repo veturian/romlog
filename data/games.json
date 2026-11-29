@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "games": [
   {
    "id": "unbound",
@@ -2963,14 +2963,15 @@
     "Blastoise",
     "Kilowattrel",
     "Alakazam",
-    "Litwick"
+    "Chandelure",
+    "Nidoking"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
     "cur": 6,
-    "total": 16,
-    "where": "Saffron City"
+    "total": 32,
+    "where": "Fuschia City"
    },
    "next": false,
    "log": [
@@ -3051,6 +3052,28 @@
       "cur": 6,
       "total": 16,
       "where": "Saffron City"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-11-29",
+     "t": "FINALLY got Litwick to evolve. EXP is hard as hell to come  by in this game. Added Nidoking to fill out the team. Off to Blaine now which should be simple.",
+     "p": "6/32 badges · Fuschia City",
+     "ts": "2026-11-29T18:24:49.304Z",
+     "team": [
+      "Lilligant",
+      "Blastoise",
+      "Kilowattrel",
+      "Alakazam",
+      "Chandelure",
+      "Nidoking"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 6,
+      "total": 32,
+      "where": "Fuschia City"
      },
      "rating": null,
      "status": "Playing"
