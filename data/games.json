@@ -2997,7 +2997,7 @@
     {
      "d": "2026-11-28",
      "t": "",
-     "p": "3/16 badges · Vermillion City",
+     "p": "3/32 badges · Vermillion City",
      "ts": "2026-11-28T16:46:12.680Z",
      "team": [
       "Petilil",
@@ -3008,7 +3008,7 @@
      "prog": {
       "unit": "Badges",
       "cur": 3,
-      "total": 16,
+      "total": 32,
       "where": "Vermillion City"
      },
      "rating": null,
