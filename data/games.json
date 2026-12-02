@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-01",
  "games": [
   {
    "id": "unbound",
@@ -1921,20 +1921,39 @@
    "rating": 5,
    "ended": "",
    "team": [
-    "Clefairy",
     "Kotora",
     "Mime Jr.",
-    "Butterfree"
+    "Gastly"
    ],
    "notes": "Basically just regular gold with beta pokemon. Not very interesting. Made it to gym 3.",
    "progress": {
     "unit": "Gyms",
-    "cur": 3,
+    "cur": 1,
     "total": null,
-    "where": ""
+    "where": "Violet City"
    },
    "next": false,
-   "log": []
+   "log": [
+    {
+     "d": "2026-12-01",
+     "t": "Trying this one again since I'm working on creating documentation for it. I forgot about how Mime Jr. looks.......",
+     "p": "1 gyms · Violet City",
+     "ts": "2026-12-02T03:05:33.035Z",
+     "team": [
+      "Kotora",
+      "Mime Jr.",
+      "Gastly"
+     ],
+     "prog": {
+      "unit": "Gyms",
+      "cur": 1,
+      "total": null,
+      "where": "Violet City"
+     },
+     "rating": 5,
+     "status": "Abandoned"
+    }
+   ]
   },
   {
    "id": "heart-soul",
