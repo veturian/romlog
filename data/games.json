@@ -1917,7 +1917,7 @@
    "title": "Pokémon gold.",
    "type": "ROM Hack",
    "base": "Gold",
-   "status": "Abandoned",
+   "status": "Playing",
    "rating": 5,
    "ended": "",
    "team": [
@@ -1953,7 +1953,8 @@
      "rating": 5,
      "status": "Abandoned"
     }
-   ]
+   ],
+   "started": "2026-12-01"
   },
   {
    "id": "heart-soul",
