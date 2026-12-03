@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "games": [
   {
    "id": "unbound",
@@ -1923,14 +1923,16 @@
    "team": [
     "Kotora",
     "Mime Jr.",
-    "Gastly"
+    "Gastly",
+    "Zubat",
+    "Shellder"
    ],
    "notes": "Basically just regular gold with beta pokemon. Not very interesting. Made it to gym 3.",
    "progress": {
     "unit": "Gyms",
     "cur": 1,
     "total": null,
-    "where": "Violet City"
+    "where": "Goldenrod City"
    },
    "next": false,
    "log": [
@@ -1952,6 +1954,27 @@
      },
      "rating": 5,
      "status": "Abandoned"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "The water mon options in this game are atrocious. :( Took me hour to find a 1% Shellder that could actually learn more than just Water Gun.",
+     "p": "1 gyms · Goldenrod City",
+     "ts": "2026-12-03T03:25:01.527Z",
+     "team": [
+      "Kotora",
+      "Mime Jr.",
+      "Gastly",
+      "Zubat",
+      "Shellder"
+     ],
+     "prog": {
+      "unit": "Gyms",
+      "cur": 1,
+      "total": null,
+      "where": "Goldenrod City"
+     },
+     "rating": 5,
+     "status": "Playing"
     }
    ],
    "started": "2026-12-01"
