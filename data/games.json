@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-05",
  "games": [
   {
    "id": "unbound",
@@ -3035,7 +3035,7 @@
     "unit": "Badges",
     "cur": 8,
     "total": 32,
-    "where": "Viridian City"
+    "where": "League"
    },
    "next": false,
    "log": [
@@ -3160,6 +3160,28 @@
       "cur": 8,
       "total": 32,
       "where": "Viridian City"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Finally beat the E4",
+     "p": "8/32 badges · League",
+     "ts": "2026-12-05T21:26:17.375Z",
+     "team": [
+      "Lilligant",
+      "Blastoise",
+      "Kilowattrel",
+      "Alakazam",
+      "Chandelure",
+      "Nidoking"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 8,
+      "total": 32,
+      "where": "League"
      },
      "rating": null,
      "status": "Playing"
