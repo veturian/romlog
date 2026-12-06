@@ -3209,6 +3209,21 @@
      "status": "Abandoned"
     }
    ]
+  },
+  {
+   "id": "team-rocket-jessie-james",
+   "title": "Pokémon Team Rocket: Jessie & James",
+   "type": "ROM Hack",
+   "base": "FireRed",
+   "status": "Not Interested",
+   "rating": null,
+   "started": "",
+   "ended": "",
+   "team": [],
+   "notes": "I played a few minutes but it's entirely too much dialogue and the missions were very simple. I also detest games that include Ash. He belongs in the anime only. Keep that child out of my games.",
+   "progress": null,
+   "next": false,
+   "log": []
   }
  ]
 }
