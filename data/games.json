@@ -3018,10 +3018,10 @@
    "title": "Pokémon Generation 3 Evolved",
    "type": "ROM Hack",
    "base": "FireRed",
-   "status": "Playing",
+   "status": "Abandoned",
    "rating": null,
    "started": "2026-11-27",
-   "ended": "",
+   "ended": "2026-12-05",
    "team": [
     "Lilligant",
     "Blastoise",
@@ -3185,6 +3185,28 @@
      },
      "rating": null,
      "status": "Playing"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Realized I have to get all 151 Kanto mons to move to Hoenn and I am just not a completionist. Can't do it. Game was fantastic until that wall though!",
+     "p": "",
+     "ts": "2026-12-06T04:05:33.107Z",
+     "team": [
+      "Lilligant",
+      "Blastoise",
+      "Kilowattrel",
+      "Alakazam",
+      "Chandelure",
+      "Nidoking"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 8,
+      "total": 32,
+      "where": "League"
+     },
+     "rating": null,
+     "status": "Abandoned"
     }
    ]
   }
