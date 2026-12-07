@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "games": [
   {
    "id": "unbound",
@@ -556,20 +556,48 @@
    "title": "Pokémon Crystal Advance Redux",
    "type": "ROM Hack",
    "base": "Crystal",
-   "status": "Abandoned",
-   "rating": 6,
+   "status": "Playing",
+   "rating": null,
    "ended": "",
    "team": [
-    "Starmie",
-    "Houndoom",
-    "Golbat",
-    "Espeon",
-    "Gengar"
+    "Quilava",
+    "Pikachu",
+    "Eevee",
+    "Sneasel",
+    "Togepi"
    ],
    "notes": "",
-   "progress": null,
+   "progress": {
+    "unit": "Badges",
+    "cur": 1,
+    "total": 16,
+    "where": "Union Cave"
+   },
    "next": false,
-   "log": []
+   "log": [
+    {
+     "d": "2026-12-06",
+     "t": "Going back to retry this one - lots of updates since I last tried. Off to a very cute seasonal start.",
+     "p": "1/16 badges · Union Cave",
+     "ts": "2026-12-07T00:16:25.656Z",
+     "team": [
+      "Quilava",
+      "Pikachu",
+      "Eevee",
+      "Sneasel",
+      "Togepi"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 1,
+      "total": 16,
+      "where": "Union Cave"
+     },
+     "rating": null,
+     "status": "Playing"
+    }
+   ],
+   "started": "2026-12-06"
   },
   {
    "id": "amethyst",
