@@ -564,14 +564,15 @@
     "Pikachu",
     "Eevee",
     "Sneasel",
-    "Togepi"
+    "Togepi",
+    "Omanyte"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 1,
+    "cur": 2,
     "total": 16,
-    "where": "Union Cave"
+    "where": "Ilex Forest"
    },
    "next": false,
    "log": [
@@ -592,6 +593,28 @@
       "cur": 1,
       "total": 16,
       "where": "Union Cave"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Really tempted by these Hidden Grottos. Picked up Omanyte from one and reset on the Azalea Town one about 300 times trying to find something for my team, but they all had wack IVs. :(",
+     "p": "2/16 badges · Ilex Forest",
+     "ts": "2026-12-07T02:30:38.217Z",
+     "team": [
+      "Quilava",
+      "Pikachu",
+      "Eevee",
+      "Sneasel",
+      "Togepi",
+      "Omanyte"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 2,
+      "total": 16,
+      "where": "Ilex Forest"
      },
      "rating": null,
      "status": "Playing"
