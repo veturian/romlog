@@ -529,7 +529,7 @@ function renderNow(){
       <div class="meta tag">${esc(g.type)}${g.base?' · '+esc(g.base):''}</div>
       ${teamHtml(g.team,'lg')}
       ${g.progress?`<div class="bar" role="img" aria-label="Progress"><i style="width:${pct==null?0:pct}%"></i></div><div class="sub">${esc(progText(g))||'No progress entered'}</div>`:''}
-      <div style="margin-top:8px">${fresh}</div>
+      <div class="edit-only" style="margin-top:8px">${fresh}</div>
       <div class="acts edit-only"><button class="btn primary sm" data-log="${g.id}">Log session</button><button class="btn sm" data-fin="${g.id}:Completed">Finished</button><button class="btn sm" data-fin="${g.id}:Abandoned">Drop</button></div>
     </article>`}).join('')+'</div>';
   if(nexts.length){
