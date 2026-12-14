@@ -570,9 +570,9 @@
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 7,
+    "cur": 8,
     "total": 16,
-    "where": "Mahogany"
+    "where": "Kanto"
    },
    "next": false,
    "log": [
@@ -681,6 +681,28 @@
       "cur": 7,
       "total": 16,
       "where": "Mahogany"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "E4 - crushed. Onto Kanto.",
+     "p": "8/16 badges · Kanto",
+     "ts": "2026-12-14T22:20:56.983Z",
+     "team": [
+      "Typhlosion",
+      "Espeon",
+      "Togekiss",
+      "Raichu",
+      "Kingdra",
+      "Weavile"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 8,
+      "total": 16,
+      "where": "Kanto"
      },
      "rating": null,
      "status": "Playing"
