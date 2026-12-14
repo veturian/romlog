@@ -560,19 +560,19 @@
    "rating": null,
    "ended": "",
    "team": [
-    "Sneasel",
     "Typhlosion",
     "Espeon",
     "Togekiss",
     "Raichu",
-    "Kingdra"
+    "Kingdra",
+    "Weavile"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
     "cur": 5,
     "total": 16,
-    "where": "Cianwood"
+    "where": "Mahogany"
    },
    "next": false,
    "log": [
@@ -659,6 +659,28 @@
       "cur": 5,
       "total": 16,
       "where": "Cianwood"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Radio Tower down - Weavile on the team - onto Blackthorn",
+     "p": "5/16 badges · Mahogany",
+     "ts": "2026-12-14T20:21:51.243Z",
+     "team": [
+      "Typhlosion",
+      "Espeon",
+      "Togekiss",
+      "Raichu",
+      "Kingdra",
+      "Weavile"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 5,
+      "total": 16,
+      "where": "Mahogany"
      },
      "rating": null,
      "status": "Playing"
