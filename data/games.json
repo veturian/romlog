@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "games": [
   {
    "id": "unbound",
@@ -560,19 +560,19 @@
    "rating": null,
    "ended": "",
    "team": [
-    "Quilava",
-    "Pikachu",
-    "Eevee",
+    "Horsea",
     "Sneasel",
-    "Togepi",
-    "Omanyte"
+    "Typhlosion",
+    "Espeon",
+    "Togekiss",
+    "Raichu"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 2,
+    "cur": 4,
     "total": 16,
-    "where": "Ilex Forest"
+    "where": "Goldenrod City"
    },
    "next": false,
    "log": [
@@ -615,6 +615,28 @@
       "cur": 2,
       "total": 16,
       "where": "Ilex Forest"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-13",
+     "t": "Searched long and hard to replace Omanyte who turned out to be weaker than I wanted. Back to my OG water homie, Kingdra. Gotta level him up before continuing past Ecruteak.",
+     "p": "4/16 badges · Goldenrod City",
+     "ts": "2026-12-14T04:36:31.230Z",
+     "team": [
+      "Horsea",
+      "Sneasel",
+      "Typhlosion",
+      "Espeon",
+      "Togekiss",
+      "Raichu"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 4,
+      "total": 16,
+      "where": "Goldenrod City"
      },
      "rating": null,
      "status": "Playing"
