@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "games": [
   {
    "id": "unbound",
@@ -560,19 +560,19 @@
    "rating": null,
    "ended": "",
    "team": [
-    "Horsea",
     "Sneasel",
     "Typhlosion",
     "Espeon",
     "Togekiss",
-    "Raichu"
+    "Raichu",
+    "Kingdra"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 4,
+    "cur": 5,
     "total": 16,
-    "where": "Goldenrod City"
+    "where": "Cianwood"
    },
    "next": false,
    "log": [
@@ -637,6 +637,28 @@
       "cur": 4,
       "total": 16,
       "where": "Goldenrod City"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "",
+     "p": "5/16 badges · Cianwood",
+     "ts": "2026-12-14T15:04:43.157Z",
+     "team": [
+      "Sneasel",
+      "Typhlosion",
+      "Espeon",
+      "Togekiss",
+      "Raichu",
+      "Kingdra"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 5,
+      "total": 16,
+      "where": "Cianwood"
      },
      "rating": null,
      "status": "Playing"
