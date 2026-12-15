@@ -570,9 +570,9 @@
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 8,
+    "cur": 11,
     "total": 16,
-    "where": "Kanto"
+    "where": "Mt. Moon"
    },
    "next": false,
    "log": [
@@ -703,6 +703,28 @@
       "cur": 8,
       "total": 16,
       "where": "Kanto"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "",
+     "p": "11/16 badges · Mt. Moon",
+     "ts": "2026-12-15T02:19:40.427Z",
+     "team": [
+      "Typhlosion",
+      "Espeon",
+      "Togekiss",
+      "Raichu",
+      "Kingdra",
+      "Weavile"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 11,
+      "total": 16,
+      "where": "Mt. Moon"
      },
      "rating": null,
      "status": "Playing"
