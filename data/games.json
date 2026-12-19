@@ -3444,6 +3444,31 @@
    "progress": null,
    "next": false,
    "log": []
+  },
+  {
+   "id": "extreme-yellow",
+   "title": "Pokémon Extreme Yellow",
+   "type": "ROM Hack",
+   "base": "Yellow",
+   "status": "Playing",
+   "rating": null,
+   "started": "2026-12-19",
+   "ended": "",
+   "team": [
+    "Pikachu",
+    "Mankey",
+    "Butterfree",
+    "Omanyte"
+   ],
+   "notes": "",
+   "progress": {
+    "unit": "Badges",
+    "cur": 1,
+    "total": 8,
+    "where": ""
+   },
+   "next": false,
+   "log": []
   }
  ]
 }
