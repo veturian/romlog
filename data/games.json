@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "games": [
   {
    "id": "unbound",
@@ -3426,6 +3426,21 @@
    "ended": "",
    "team": [],
    "notes": "I played a few minutes but it's entirely too much dialogue and the missions were very simple. I also detest games that include Ash. He belongs in the anime only. Keep that child out of my games.",
+   "progress": null,
+   "next": false,
+   "log": []
+  },
+  {
+   "id": "ghost-grey",
+   "title": "Pokémon Ghost Grey",
+   "type": "ROM Hack",
+   "base": "FireRed",
+   "status": "Not Started",
+   "rating": null,
+   "started": "",
+   "ended": "",
+   "team": [],
+   "notes": "",
    "progress": null,
    "next": false,
    "log": []
