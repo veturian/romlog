@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-18",
  "games": [
   {
    "id": "unbound",
@@ -570,9 +570,9 @@
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 13,
+    "cur": 16,
     "total": 16,
-    "where": "Lavender Town"
+    "where": "League"
    },
    "next": false,
    "log": [
@@ -747,6 +747,28 @@
       "cur": 13,
       "total": 16,
       "where": "Lavender Town"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Defeated E4 for the second time; might revisit when Arnie releases Sevii :)",
+     "p": "16/16 badges · League",
+     "ts": "2026-12-19T04:23:08.835Z",
+     "team": [
+      "Typhlosion",
+      "Espeon",
+      "Togekiss",
+      "Raichu",
+      "Kingdra",
+      "Weavile"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 16,
+      "total": 16,
+      "where": "League"
      },
      "rating": null,
      "status": "Playing"
