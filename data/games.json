@@ -3468,7 +3468,28 @@
     "where": ""
    },
    "next": false,
-   "log": []
+   "log": [
+    {
+     "d": "2026-12-19",
+     "t": "",
+     "p": "",
+     "ts": "2026-12-19T19:30:11.222Z",
+     "team": [
+      "Pikachu",
+      "Mankey",
+      "Butterfree",
+      "Omanyte"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 1,
+      "total": 8,
+      "where": ""
+     },
+     "rating": null,
+     "status": "Playing"
+    }
+   ]
   }
  ]
 }
