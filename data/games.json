@@ -3553,6 +3553,33 @@
      "status": "Playing"
     }
    ]
+  },
+  {
+   "id": "origin-heart-gold",
+   "title": "Pokémon Origin Heart Gold",
+   "type": "ROM Hack",
+   "base": "HeartGold",
+   "status": "Abandoned",
+   "rating": null,
+   "started": "2026-10-21",
+   "ended": "2026-12-20",
+   "team": [
+    "Gardevoir",
+    "Charizard",
+    "Kingdra",
+    "Sylveon",
+    "Scizor",
+    "Weavile"
+   ],
+   "notes": "",
+   "progress": {
+    "unit": "Badges",
+    "cur": 4,
+    "total": 8,
+    "where": ""
+   },
+   "next": false,
+   "log": []
   }
  ]
 }
