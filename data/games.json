@@ -3458,7 +3458,6 @@
     "Pikachu",
     "Mankey",
     "Butterfree",
-    "Omanyte",
     "Charmeleon"
    ],
    "notes": "",
@@ -3466,7 +3465,7 @@
     "unit": "Badges",
     "cur": 2,
     "total": 8,
-    "where": ""
+    "where": "Lavender Town"
    },
    "next": false,
    "log": [
@@ -3507,6 +3506,26 @@
       "cur": 2,
       "total": 8,
       "where": ""
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Dropped Omanyte for Gyarados...also just realized I forgot to fight Surge in yet another Kanto hack...lol",
+     "p": "2/8 badges · Lavender Town",
+     "ts": "2026-12-20T04:45:35.245Z",
+     "team": [
+      "Pikachu",
+      "Mankey",
+      "Butterfree",
+      "Charmeleon"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 2,
+      "total": 8,
+      "where": "Lavender Town"
      },
      "rating": null,
      "status": "Playing"
