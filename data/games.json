@@ -3580,6 +3580,21 @@
    },
    "next": false,
    "log": []
+  },
+  {
+   "id": "boundless-black-2",
+   "title": "Pokémon Boundless Black 2",
+   "type": "ROM Hack",
+   "base": "Black 2",
+   "status": "Not Started",
+   "rating": null,
+   "started": "",
+   "ended": "",
+   "team": [],
+   "notes": "",
+   "progress": null,
+   "next": false,
+   "log": []
   }
  ]
 }
