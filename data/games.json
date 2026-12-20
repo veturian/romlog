@@ -3458,12 +3458,13 @@
     "Pikachu",
     "Mankey",
     "Butterfree",
-    "Omanyte"
+    "Omanyte",
+    "Charmeleon"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 1,
+    "cur": 2,
     "total": 8,
     "where": ""
    },
@@ -3483,6 +3484,27 @@
      "prog": {
       "unit": "Badges",
       "cur": 1,
+      "total": 8,
+      "where": ""
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-19",
+     "t": "",
+     "p": "2/8 badges",
+     "ts": "2026-12-20T01:14:33.022Z",
+     "team": [
+      "Pikachu",
+      "Mankey",
+      "Butterfree",
+      "Omanyte",
+      "Charmeleon"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 2,
       "total": 8,
       "where": ""
      },
