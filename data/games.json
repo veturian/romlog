@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "games": [
   {
    "id": "unbound",
@@ -3458,12 +3458,13 @@
     "Pikachu",
     "Mankey",
     "Butterfree",
-    "Charmeleon"
+    "Charmeleon",
+    "Gyarados"
    ],
    "notes": "",
    "progress": {
     "unit": "Badges",
-    "cur": 2,
+    "cur": 3,
     "total": 8,
     "where": "Lavender Town"
    },
@@ -3524,6 +3525,27 @@
      "prog": {
       "unit": "Badges",
       "cur": 2,
+      "total": 8,
+      "where": "Lavender Town"
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "",
+     "p": "3/8 badges · Lavender Town",
+     "ts": "2026-12-20T15:36:00.015Z",
+     "team": [
+      "Pikachu",
+      "Mankey",
+      "Butterfree",
+      "Charmeleon",
+      "Gyarados"
+     ],
+     "prog": {
+      "unit": "Badges",
+      "cur": 3,
       "total": 8,
       "where": "Lavender Town"
      },
