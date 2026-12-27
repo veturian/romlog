@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "games": [
   {
    "id": "unbound",
@@ -2589,21 +2589,53 @@
    "title": "Pokémon Low Budget Crystal",
    "type": "ROM Hack",
    "base": "Crystal",
-   "status": "Completed",
+   "status": "Playing",
    "rating": 6,
    "ended": "",
    "team": [
-    "Typhlosion",
-    "Glaceon",
-    "Espeon",
-    "Rhyperior",
-    "Gliscor",
-    "Feraligatr"
+    "Noctowl",
+    "Eevee",
+    "Flaaffy",
+    "Haunter",
+    "Brionne"
    ],
    "notes": "",
    "progress": null,
    "next": false,
-   "log": []
+   "log": [],
+   "runs": [
+    {
+     "version": "",
+     "base": "Crystal",
+     "ended": "",
+     "rating": 6,
+     "team": [
+      "Typhlosion",
+      "Glaceon",
+      "Espeon",
+      "Rhyperior",
+      "Gliscor",
+      "Feraligatr"
+     ]
+    },
+    {
+     "version": "1.0",
+     "base": "Crystal",
+     "started": "2026-12-25",
+     "ts": "2026-12-27T16:15:22.911Z",
+     "ended": "",
+     "rating": 6,
+     "team": [
+      "Noctowl",
+      "Eevee",
+      "Flaaffy",
+      "Haunter",
+      "Brionne"
+     ],
+     "playing": true
+    }
+   ],
+   "started": "2026-12-25"
   },
   {
    "id": "orange",
