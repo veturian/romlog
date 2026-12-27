@@ -2589,15 +2589,16 @@
    "title": "Pokémon Low Budget Crystal",
    "type": "ROM Hack",
    "base": "Crystal",
-   "status": "Playing",
+   "status": "Completed",
    "rating": 6,
-   "ended": "",
+   "ended": "2026-10-24",
    "team": [
-    "Noctowl",
-    "Eevee",
-    "Flaaffy",
-    "Haunter",
-    "Brionne"
+    "Typhlosion",
+    "Glaceon",
+    "Espeon",
+    "Rhyperior",
+    "Gliscor",
+    "Feraligatr"
    ],
    "notes": "",
    "progress": null,
@@ -2623,7 +2624,7 @@
      "base": "Crystal",
      "started": "2026-12-25",
      "ts": "2026-12-27T16:15:22.911Z",
-     "ended": "",
+     "ended": "2026-12-27",
      "rating": 6,
      "team": [
       "Noctowl",
@@ -2632,10 +2633,10 @@
       "Haunter",
       "Brionne"
      ],
-     "playing": true
+     "dropped": true
     }
    ],
-   "started": "2026-12-25"
+   "started": ""
   },
   {
    "id": "orange",
