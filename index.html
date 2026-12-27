@@ -484,7 +484,32 @@ function progText(g){
   return s;
 }
 function progPct(g){const p=g.progress;if(!p||p.cur==null||p.cur==='')return null;if(p.unit==='Story %')return +p.cur;if(p.total)return Math.min(100,p.cur/p.total*100);return null}
-function syncRuns(g){if(g.runs&&g.runs.length){const r=g.runs[g.runs.length-1];r.team=[...g.team];r.rating=g.rating;if(g.ended)r.ended=g.ended}}
+/* Playthroughs. A run can be in progress (`playing`) or given up (`dropped`); any other run is a finished one.
+   While a replay is in progress the game reads as Playing, but it still counts as completed. */
+const activeRun=g=>g.status==='Playing'&&g.runs?g.runs.find(r=>r.playing):null;
+const lastDone=g=>g.runs?[...g.runs].reverse().find(r=>!r.playing&&!r.dropped):null;
+const isDone=g=>g.status==='Completed'||!!(activeRun(g)&&lastDone(g));
+const endOf=g=>g.ended||(activeRun(g)&&lastDone(g)||{}).ended||'';
+const currentRun=g=>g.runs&&g.runs.length?activeRun(g)||lastDone(g)||g.runs[g.runs.length-1]:null;
+function syncRuns(g){const r=g.runs&&g.runs.find(x=>x.playing)||currentRun(g);if(!r)return;r.team=[...g.team];r.rating=g.rating;if(g.ended)r.ended=g.ended}
+function beginReplay(g,d,o={}){
+  if(!g.runs||!g.runs.length)g.runs=[{version:'',base:g.base,ended:g.ended,rating:g.rating,team:[...g.team]}];
+  const prev=currentRun(g);if(g.started)prev.started=g.started;
+  g.runs.push({version:o.version||'',base:o.base||g.base,started:d,ts:new Date().toISOString(),ended:'',rating:g.rating,team:[...(o.team||[])],playing:true});
+  Object.assign(g,{status:'Playing',started:d,ended:'',team:[...(o.team||[])],progress:null,next:false});
+}
+/* put the game back to how its last finished run left it */
+function restoreDone(g){
+  const r=lastDone(g);if(!r)return false;
+  Object.assign(g,{status:'Completed',team:[...(r.team||[])],rating:r.rating,ended:r.ended||'',started:r.started||'',base:r.base||g.base,progress:null});
+  return true;
+}
+/* call after a game's status has moved off Playing */
+function settleRun(g){
+  const r=g.runs&&g.runs.find(x=>x.playing);if(!r||g.status==='Playing')return;
+  delete r.playing;Object.assign(r,{team:[...g.team],rating:g.rating,ended:g.ended||today()});
+  if(g.status==='Abandoned'){r.dropped=true;restoreDone(g)}
+}
 const teamsOf=g=>g.runs&&g.runs.length?g.runs.map(r=>r.team||[]):[g.team];
 /* Session log order: newest date first; within a day, most recently logged first.
    Entries carry a `ts` (when they were written) so retro-dated posts still sort by their date;
@@ -515,7 +540,7 @@ function uniqueSlug(title){
 function renderNow(){
   const playing=games.filter(g=>g.status==='Playing');
   const nexts=games.filter(g=>g.next&&g.status==='Not Started');
-  const fin=games.filter(g=>g.status==='Completed'&&g.ended).sort((a,b)=>b.ended.localeCompare(a.ended)).slice(0,4);
+  const fin=games.filter(g=>isDone(g)&&endOf(g)).sort((a,b)=>endOf(b).localeCompare(endOf(a))).slice(0,4);
   const acts=[];
   games.forEach(g=>g.log.forEach(l=>acts.push({g,l})));
   acts.splice(0,acts.length,...logSort(acts));
@@ -526,7 +551,7 @@ function renderNow(){
     const fresh=ll?(da>=STALE_DAYS?`<span class="stale">Last logged ${da} days ago. Where did you leave off?</span>`:`<span class="fresh">Last logged ${da===0?'today':da+' day'+(da>1?'s':'')+' ago'}</span>`):`<span class="stale">No sessions logged yet</span>`;
     return `<article class="card play" data-open="${g.id}">
       <h3>${esc(g.title)}</h3>
-      <div class="meta tag">${esc(g.type)}${g.base?' · '+esc(g.base):''}</div>
+      <div class="meta tag">${esc(g.type)}${g.base?' · '+esc(g.base):''}${activeRun(g)?' · Replay':''}</div>
       ${teamHtml(g.team,'lg')}
       ${g.progress?`<div class="bar" role="img" aria-label="Progress"><i style="width:${pct==null?0:pct}%"></i></div><div class="sub">${esc(progText(g))||'No progress entered'}</div>`:''}
       <div class="edit-only" style="margin-top:8px">${fresh}</div>
@@ -536,7 +561,7 @@ function renderNow(){
     h+='<h2 class="sec">Up next</h2><div class="mini">'+nexts.map(g=>`<button data-open="${g.id}"><b>${esc(g.title)}</b><span class="tag">${esc(g.type)}${g.base?' · '+esc(g.base):''}</span></button>`).join('')+'</div>';
   }
   if(fin.length){
-    h+='<h2 class="sec">Recently finished</h2><div class="mini four">'+fin.map(g=>`<button data-open="${g.id}"><b>${esc(g.title)}</b><span class="tag">${fmtDate(g.ended)}${g.rating!=null?' · '+g.rating+'/10':''}</span>${teamHtml(g.team,'sm')}</button>`).join('')+'</div>';
+    h+='<h2 class="sec">Recently finished</h2><div class="mini four">'+fin.map(g=>`<button data-open="${g.id}"><b>${esc(g.title)}</b><span class="tag">${fmtDate(endOf(g))}${g.rating!=null?' · '+g.rating+'/10':''}</span>${teamHtml(g.team,'sm')}</button>`).join('')+'</div>';
   }
   h+='<h2 class="sec">Session log</h2>';
   h+=acts.length?`<div class="card" style="padding:6px 18px">${acts.slice(0,12).map(({g,l})=>`<div class="logline"><span class="d">${fmtDate(l.d)}${logTime(l)}</span><span><b>${esc(short(g.title))}</b>${l.p?` <span class="tag">· ${esc(l.p)}</span>`:''}${l.t?`<br><span style="color:var(--text2)">${esc(l.t)}</span>`:''}${logTeam(l)}</span><button class="btn sm edit-only" data-logedit="${g.id}:${g.log.indexOf(l)}">Edit</button></div>`).join('')}</div>`
@@ -603,20 +628,21 @@ function bars(rows,fmt){
   return rows.map(r=>`<div class="hb" data-tip="${esc(r.tip||r.k+': '+r.v)}"><span class="lab">${r.icon||''}<span style="overflow:hidden;text-overflow:ellipsis">${esc(r.k)}</span></span><span class="tr"><i style="width:${r.v/max*100}%"></i></span><span class="v">${fmt?fmt(r.v):r.v}</span></div>`).join('');
 }
 function renderStats(){
-  const done=games.filter(g=>g.status==='Completed'), drop=games.filter(g=>g.status==='Abandoned');
+  const done=games.filter(isDone), drop=games.filter(g=>g.status==='Abandoned');
   const played=games.filter(g=>['Playing','Completed','Abandoned'].includes(g.status));
   const rated=games.filter(g=>g.rating!=null);
   const avg=rated.length?(rated.reduce((s,g)=>s+g.rating,0)/rated.length):null;
   const finishRate=(done.length+drop.length)?Math.round(done.length/(done.length+drop.length)*100):null;
   const backlog=games.filter(g=>g.status==='Not Started').length;
-  const useGames=ui.monMode==='done'?done:games;
-  const mons={};useGames.forEach(g=>new Set(teamsOf(g).flat()).forEach(m=>mons[m]=(mons[m]||0)+1));
+  const doneOnly=ui.monMode==='done';
+  const useGames=doneOnly?done:games;
+  const mons={};useGames.forEach(g=>new Set((doneOnly&&g.runs&&g.runs.length?g.runs.filter(r=>!r.playing&&!r.dropped).map(r=>r.team||[]):teamsOf(g)).flat()).forEach(m=>mons[m]=(mons[m]||0)+1));
   const allMons={};games.forEach(g=>new Set(teamsOf(g).flat()).forEach(m=>allMons[m]=(allMons[m]||0)+1));
   const top=Object.entries(mons).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12);
   // status stack
   const cnt={};games.forEach(g=>cnt[g.status]=(cnt[g.status]||0)+1);
   // completions by month (last 12 with data)
-  const mo={};done.filter(g=>g.ended).forEach(g=>{const k=g.ended.slice(0,7);mo[k]=(mo[k]||0)+1});
+  const mo={};done.filter(endOf).forEach(g=>{const k=endOf(g).slice(0,7);mo[k]=(mo[k]||0)+1});
   const keys=Object.keys(mo).sort();
   let months=[];
   if(keys.length){
@@ -626,7 +652,7 @@ function renderStats(){
   }
   const mmax=Math.max(1,...months.map(k=>mo[k]||0));
   const mn=k=>new Date(k+'-01T00:00:00').toLocaleDateString(undefined,{month:'short'});
-  const undated=done.filter(g=>!g.ended).length;
+  const undated=done.filter(g=>!endOf(g)).length;
   // ratings
   const rd=[];for(let i=10;i>=1;i--)rd.push({k:i+'/10',v:rated.filter(g=>g.rating===i).length});
   // base games (played only)
@@ -699,7 +725,7 @@ function viewGame(g){
       ${g.progress?`<dt>Progress</dt><dd>${esc(progText(g))||'—'}</dd>`:''}
     </dl>
     ${progPct(g)!=null?`<div class="bar"><i style="width:${progPct(g)}%"></i></div>`:''}
-    ${g.runs&&g.runs.length>1?`<h4>Playthroughs</h4>${g.runs.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="run"><div class="runhd"><b>${r.version?'Version '+esc(r.version):'Playthrough '+(i+1)}</b><span class="tag">${[r.base,r.ended?fmtDate(r.ended):'No date',r.rating!=null?r.rating+'/10':''].filter(Boolean).map(esc).join(' · ')}<button class="btn sm edit-only" style="margin-left:8px" data-runedit="${g.id}:${i}">Edit</button></span></div>${r.team&&r.team.length?`<div class="teamgrid">${r.team.map(m=>`<div class="mon"><span class="sprites lg">${sprite(m)}</span><span class="nm">${esc(m)}</span></div>`).join('')}</div>`:'<div class="tag">No team recorded</div>'}</div>`).join('')}`:`<h4>Team</h4>${g.team.length?`<div class="teamgrid">${g.team.map(m=>`<div class="mon"><span class="sprites lg">${sprite(m)}</span><span class="nm">${esc(m)}</span></div>`).join('')}</div>`:'<div class="tag">No team recorded</div>'}`}
+    ${g.runs&&g.runs.length>1?`<h4>Playthroughs</h4>${g.runs.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="run"><div class="runhd"><b>${r.version?'Version '+esc(r.version):'Playthrough '+(i+1)}${r.playing?' · Playing now':r.dropped?' · Dropped':''}</b><span class="tag">${[r.base,r.playing?(r.started?'Started '+fmtDate(r.started):''):r.ended?fmtDate(r.ended):'No date',r.rating!=null?r.rating+'/10':''].filter(Boolean).map(esc).join(' · ')}<button class="btn sm edit-only" style="margin-left:8px" data-runedit="${g.id}:${i}">Edit</button></span></div>${r.team&&r.team.length?`<div class="teamgrid">${r.team.map(m=>`<div class="mon"><span class="sprites lg">${sprite(m)}</span><span class="nm">${esc(m)}</span></div>`).join('')}</div>`:'<div class="tag">No team recorded</div>'}</div>`).join('')}`:`<h4>Team</h4>${g.team.length?`<div class="teamgrid">${g.team.map(m=>`<div class="mon"><span class="sprites lg">${sprite(m)}</span><span class="nm">${esc(m)}</span></div>`).join('')}</div>`:'<div class="tag">No team recorded</div>'}`}
     ${g.notes?`<h4>Notes</h4><div class="notes">${esc(g.notes)}</div>`:''}
     ${log.length?`<h4>Session log</h4>${log.map(l=>`<div class="logline"><span class="d">${fmtDate(l.d)}${logTime(l)}</span><span>${l.p?`<span class="tag">${esc(l.p)}</span><br>`:''}${esc(l.t||'')}${logTeam(l)}</span><button class="btn sm edit-only" data-logedit="${g.id}:${g.log.indexOf(l)}">Edit</button></div>`).join('')}`:''}
     <div class="edit-block" style="margin-top:22px">
@@ -787,12 +813,16 @@ function editGame(id){
   $('#eSave').onclick=async()=>{
     const title=$('#eTitle').value.trim();if(!title){$('#eTitle').style.borderColor='var(--pink)';$('#eTitle').focus();return}
     const r=+$('#eRating').value;
-    const prev=isNew?null:g.status;
+    const prev=isNew?null:g.status, readTeam=[...draft.team];
     Object.assign(draft,{title,type:$('#eType').value,base:$('#eBase').value.trim(),rating:r>0?Math.min(10,r):null,started:$('#eStart').value,ended:$('#eEnd').value,next:$('#eNext').checked,notes:$('#eNotes').value.trim(),progress:readProgress()});
     if(draft.status==='Playing'&&!draft.started)draft.started=today();
     if(['Completed','Abandoned'].includes(draft.status)&&!draft.ended&&prev!==draft.status)draft.ended=today();
     if(draft.status!=='Not Started')draft.next=false;
-    syncRuns(draft);
+    if(prev==='Completed'&&draft.status==='Playing'){
+      const d=$('#eStart').value!==(g.started||'')?draft.started:today(), same=JSON.stringify(draft.team)===JSON.stringify(g.team), progress=draft.progress;
+      Object.assign(draft,{team:[...g.team],ended:g.ended,started:g.started||''});
+      beginReplay(draft,d,{base:draft.base,team:same?[]:readTeam});draft.progress=progress;
+    }else{syncRuns(draft);settleRun(draft)}
     if(isNew){draft.id=uniqueSlug(title);games.push(draft)}else{const i=games.findIndex(x=>x.id===id);games[i]=draft}
     const msg=(isNew?'Add ':'Update ')+short(title);
     closePanels();renderAll();save(msg);
@@ -804,37 +834,49 @@ function editGame(id){
 }
 
 /* add / edit a playthrough of a game you've already played */
-function topFromRuns(g){const l=g.runs[g.runs.length-1];Object.assign(g,{ended:l.ended||g.ended,rating:l.rating,team:[...(l.team||[])],base:l.base||g.base})}
+function topFromRuns(g){
+  const a=activeRun(g);if(a){Object.assign(g,{team:[...(a.team||[])],base:a.base||g.base});return}
+  const l=currentRun(g);Object.assign(g,{ended:l.ended||g.ended,rating:l.rating,team:[...(l.team||[])],base:l.base||g.base});
+}
 function addRun(id,idx){
   const g=games.find(x=>x.id===id);if(!g)return;
   const isEdit=idx!==undefined&&idx!==''&&g.runs&&g.runs[+idx];
   const cur=isEdit?g.runs[+idx]:{version:'',base:g.base,ended:today(),rating:null,team:[]};
   draft={team:[...(cur.team||[])]};mode='run';
+  const live=!!(isEdit&&cur.playing), canPlay=!isEdit&&g.status==='Completed';
+  let playing=canPlay||live;
   drawer.innerHTML=`<button class="x" data-close aria-label="Close">×</button>
     <h2>${isEdit?'Edit playthrough':'Add playthrough'}</h2><div class="sub">${esc(g.title)}${isEdit?'':(g.runs&&g.runs.length?` · ${g.runs.length} so far`:' · this will be its second run')}</div>
+    ${canPlay?`<div class="field" style="margin-top:14px"><label class="f">Status</label><div class="seg-st" id="rStatus"><button type="button" data-s="play" aria-pressed="true">Playing now</button><button type="button" data-s="done" aria-pressed="false">Finished</button></div></div>`:''}
     <div class="row2" style="margin-top:14px">
       <div class="field"><label class="f">Version played</label><input type="text" id="rVer" placeholder="e.g. 3.0" value="${esc(cur.version||'')}"></div>
       <div class="field"><label class="f">Base game</label><input type="text" id="rBase" value="${esc(cur.base||'')}"></div></div>
     <div class="row2">
-      <div class="field"><label class="f">Finished on</label><input type="date" id="rEnd" value="${esc(cur.ended||'')}"></div>
-      <div class="field"><label class="f">Rating (0 = none)</label><input type="number" id="rRate" min="0" max="10" inputmode="numeric" value="${cur.rating==null?0:cur.rating}"></div></div>
+      <div class="field"><label class="f" id="rDateL">${playing?'Started on':'Finished on'}</label><input type="date" id="rEnd" value="${esc((live?cur.started:cur.ended)||(playing?today():''))}"></div>
+      <div class="field" id="rRateW" style="${playing?'display:none':''}"><label class="f">Rating (0 = none)</label><input type="number" id="rRate" min="0" max="10" inputmode="numeric" value="${cur.rating==null?0:cur.rating}"></div></div>
     ${teamEditor()}
     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:18px"><div>${isEdit&&g.runs.length>1?'<button class="btn danger" id="rDel">Delete this run</button>':''}</div><div style="display:flex;gap:8px"><button class="btn" id="rCancel">Cancel</button><button class="btn primary" id="rSave">Save playthrough</button></div></div>`;
   openPanel(drawer);bindTeam();
+  if(canPlay)$('#rStatus').onclick=e=>{const x=e.target.dataset.s;if(!x)return;playing=x==='play';$$('#rStatus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===x));
+    $('#rDateL').textContent=playing?'Started on':'Finished on';$('#rRateW').style.display=playing?'none':''};
   $('#rCancel').onclick=()=>openGame(id);
   if(isEdit&&g.runs.length>1)$('#rDel').onclick=async()=>{
     if(!(await ask('Delete this playthrough from '+short(g.title)+'?','Delete',true)))return;
-    g.runs.splice(+idx,1);topFromRuns(g);renderAll();save('Remove playthrough: '+short(g.title));openGame(id)};
+    g.runs.splice(+idx,1);if(live)restoreDone(g);else topFromRuns(g);renderAll();save('Remove playthrough: '+short(g.title));openGame(id)};
   $('#rSave').onclick=()=>{
-    const r=+$('#rRate').value;
-    const run={version:$('#rVer').value.trim(),base:$('#rBase').value.trim(),ended:$('#rEnd').value,rating:r>0?Math.min(10,r):null,team:draft.team};
-    if(isEdit){g.runs[+idx]=run}
+    const r=+$('#rRate').value, date=$('#rEnd').value;
+    const run={version:$('#rVer').value.trim(),base:$('#rBase').value.trim(),ended:date,rating:r>0?Math.min(10,r):null,team:draft.team};
+    if(live){Object.assign(g.runs[+idx],{version:run.version,base:run.base,started:date,team:run.team});if(date)g.started=date;topFromRuns(g)}
+    else if(isEdit){g.runs[+idx]=Object.assign({},cur,run);topFromRuns(g)}
+    else if(playing)beginReplay(g,date||today(),run);
     else{
       if(!g.runs||!g.runs.length)g.runs=[{version:'',base:g.base,ended:g.ended,rating:g.rating,team:[...g.team]}];
-      g.runs.push(run);Object.assign(g,{status:'Completed',next:false});
+      const at=g.runs.findIndex(x=>x.playing);
+      if(at>=0)g.runs.splice(at,0,run);
+      else{g.runs.push(run);Object.assign(g,{status:'Completed',next:false})}
+      topFromRuns(g);
     }
-    topFromRuns(g);
-    closePanels();renderAll();save((isEdit?'Edit':'Add')+' playthrough: '+short(g.title));toast('Playthrough saved');openGame(id);
+    closePanels();renderAll();save((isEdit?'Edit':'Add')+' playthrough: '+short(g.title));toast(playing&&!isEdit?'Added to your Now page':'Playthrough saved');openGame(id);
   };
 }
 
@@ -855,7 +897,8 @@ function parseProgText(p){
 function editLogEntry(gid,idx){
   const g=games.find(x=>x.id===gid), l=g&&g.log[idx];if(!l)return;
   const fromDrawer=drawer.classList.contains('on');
-  const isLatest=logSort(g.log)[0]===l, snap=l.prog!==undefined||l.team!==undefined;
+  const cr=activeRun(g);
+  const isLatest=logSort(g.log)[0]===l&&!(cr&&cr.ts&&!(l.ts>=cr.ts)), snap=l.prog!==undefined||l.team!==undefined;
   const full=isLatest||l.status!==undefined;               // rating/status only make sense when we know them
   const inStatuses=['Playing','Completed','Abandoned'];
   let status=l.status||(inStatuses.includes(g.status)?g.status:'Playing');
@@ -897,7 +940,7 @@ function editLogEntry(gid,idx){
         if(status==='Playing')g.ended='';
         g.status=status;g.next=false;
       }
-      syncRuns(g);
+      syncRuns(g);settleRun(g);
     }
     renderAll();back();save(`Edit log: ${short(g.title)}`);toast('Entry updated');
   };
@@ -934,12 +977,19 @@ function fillLog(id){
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn" id="lCancel">Cancel</button><button class="btn primary" id="lSave">Save session</button></div>`;
   bindTeam();bindProgress();
   let status=(['Playing','Completed','Abandoned'].includes(g.status))?g.status:'Playing';
-  $('#lStatus').onclick=e=>{const s=e.target.dataset.s;if(!s)return;status=s;$$('#lStatus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))};
+  $('#lStatus').onclick=e=>{const s=e.target.dataset.s;if(!s)return;
+    if(g.status==='Completed'&&(s==='Playing')!==(status==='Playing')){   // a replay starts clean
+      draft.team=s==='Playing'?[]:[...g.team];draft.progress=s==='Playing'?null:g.progress;renderChips();
+      $('#pUnit').value='';$('#pWhere').value='';$('#pCur').value='';$('#pTot').value='';$('#pUnit').onchange();
+    }
+    status=s;$$('#lStatus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))};
   $('#lCancel').onclick=closePanels;
   $('#lSave').onclick=()=>{
     const d=$('#lDate').value||today(), note=$('#lNote').value.trim(), prog=readProgress();
     const target=games.find(x=>x.id===id);
     const before=progText({progress:target.progress});
+    const replay=target.status==='Completed'&&status==='Playing';
+    if(replay)beginReplay(target,d);
     target.progress=prog;
     target.team=draft.team;
     const r=+$('#lRating').value;target.rating=r>0?Math.min(10,r):null;
@@ -953,6 +1003,7 @@ function fillLog(id){
     syncRuns(target);
     const pt=progText({progress:prog});
     target.log.push({d,t:note,p:pt&&pt!==before?pt:'',ts:new Date().toISOString(),team:[...target.team],prog:prog?JSON.parse(JSON.stringify(prog)):null,rating:target.rating,status:target.status});
+    settleRun(target);
     closePanels();renderAll();save(`Log: ${short(target.title)}`);
     toast('Session logged');
   };
@@ -1035,7 +1086,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.fin){e.stopPropagation();const [id,st]=t.dataset.fin.split(':');const g=games.find(x=>x.id===id);
     ask(`Mark “${short(g.title)}” as ${st.toLowerCase()}?`,st==='Completed'?'Finished':'Drop it').then(ok=>{
       if(!ok)return;
-      g.status=st;g.ended=today();renderAll();save(`${st}: ${short(g.title)}`);
+      const replay=!!activeRun(g);
+      g.status=st;g.ended=today();settleRun(g);renderAll();save(`${st}: ${short(g.title)}`);
+      if(replay&&st==='Abandoned')toast('Replay dropped. The game stays Completed.');
       if(st==='Completed'){toast('Nice. Add a rating and final team from the game’s page.');openGame(id)}
     });
     return}
