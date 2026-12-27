@@ -2605,9 +2605,9 @@
    "log": [],
    "runs": [
     {
-     "version": "",
+     "version": "0.10.02.26",
      "base": "Crystal",
-     "ended": "",
+     "ended": "2026-10-24",
      "rating": 6,
      "team": [
       "Typhlosion",
