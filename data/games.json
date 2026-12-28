@@ -3118,7 +3118,8 @@
    "ended": "",
    "team": [
     "Marshtomp",
-    "Staravia"
+    "Staravia",
+    "Scyther"
    ],
    "notes": "",
    "progress": {
@@ -3137,6 +3138,25 @@
      "team": [
       "Marshtomp",
       "Staravia"
+     ],
+     "prog": {
+      "unit": "Gyms",
+      "cur": 1,
+      "total": 8,
+      "where": ""
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Gave up on Heracross for almost perfect IV Scyther. Next up - Vikkelson mansion ig? According to the mystery ransom caller..",
+     "p": "",
+     "ts": "2026-12-28T05:02:42.855Z",
+     "team": [
+      "Marshtomp",
+      "Staravia",
+      "Scyther"
      ],
      "prog": {
       "unit": "Gyms",
