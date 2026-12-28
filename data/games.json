@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "games": [
   {
    "id": "unbound",
@@ -3119,12 +3119,13 @@
    "team": [
     "Marshtomp",
     "Staravia",
-    "Scyther"
+    "Scyther",
+    "Phanpy"
    ],
    "notes": "",
    "progress": {
     "unit": "Gyms",
-    "cur": 2,
+    "cur": 3,
     "total": 8,
     "where": ""
    },
@@ -3161,6 +3162,26 @@
      "prog": {
       "unit": "Gyms",
       "cur": 2,
+      "total": 8,
+      "where": ""
+     },
+     "rating": null,
+     "status": "Playing"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Just got Rock Climb. Guess it's time to explore!",
+     "p": "3/8 gyms",
+     "ts": "2026-12-28T06:37:29.605Z",
+     "team": [
+      "Marshtomp",
+      "Staravia",
+      "Scyther",
+      "Phanpy"
+     ],
+     "prog": {
+      "unit": "Gyms",
+      "cur": 3,
       "total": 8,
       "where": ""
      },
