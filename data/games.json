@@ -5132,14 +5132,15 @@
    "title": "Pokemon Emerald Azure",
    "type": "ROM Hack",
    "base": "Emerald",
-   "status": "Not Started",
+   "status": "Not Interested",
    "rating": null,
    "ended": "",
    "team": [],
-   "notes": "",
+   "notes": "Difficulty based like RR",
    "progress": null,
    "next": false,
-   "log": []
+   "log": [],
+   "started": ""
   },
   {
    "id": "pokemon-elite-redux",
