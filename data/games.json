@@ -4446,14 +4446,15 @@
    "title": "Pokemon Emerald Battle Frontier",
    "type": "ROM Hack",
    "base": "Emerald",
-   "status": "Not Started",
+   "status": "Not Interested",
    "rating": null,
    "ended": "",
    "team": [],
    "notes": "",
    "progress": null,
    "next": false,
-   "log": []
+   "log": [],
+   "started": ""
   },
   {
    "id": "pokemon-exceeded",
